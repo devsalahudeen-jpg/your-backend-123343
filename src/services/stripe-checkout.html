@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coach Dashboard - Premium Plans</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .plan-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    .plan-card.featured {
+      border: 3px solid #667eea;
+      transform: scale(1.05);
+    }
+
+    .plan-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .plan-price span {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .plan-billing {
+      color: #999;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+
+    .plan-description {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .plan-features li {
+      padding: 10px 0;
+      color: #555;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+    }
+
+    .plan-features li:last-child {
+      border-bottom: none;
+    }
+
+    .plan-features li:before {
+      content: "✓";
+      color: #667eea;
+      font-weight: bold;
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .plan-button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .plan-button:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+
+    .plan-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .loading {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 0.6s linear infinite;
+      margin-right: 8px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .status-message {
+      padding: 15px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .status-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .status-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏆 Premium Coaching Plans</h1>
+      <p>Choose the perfect plan for your coaching journey</p>
+    </div>
+
+    <div id="status-message" class="status-message"></div>
+
+    <div class="plans-grid">
+      <!-- Tier 1 Plan -->
+      <div class="plan-card">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">$9.99<span>/month</span></div>
+        <div class="plan-billing">Billed monthly</div>
+        <p class="plan-description">Perfect for beginners starting their coaching journey</p>
+        <ul class="plan-features">
+          <li>10 training sessions/month</li>
+          <li>Email support</li>
+          <li>Basic progress tracking</li>
+          <li>Access to community</li>
+        </ul>
+        <button class="plan-button" onclick="handleCheckout('starter', 9.99)">
+          Get Started
+        </button>
+      </div>
+
+      <!-- Tier 2 Plan (Featured) -->
+      <div class="plan-card featured">
+        <div class="plan-name">Professional</div>
+        <div class="plan-price">$19.99<span>/month</span></div>
+        <div class="plan-billing">Billed monthly</div>
+        <p class="plan-description">Most popular - for serious athletes</p>
+        <ul class="plan-features">
+          <li>30 training sessions/month</li>
+          <li>Priority email & chat support</li>
+          <li>Advanced analytics</li>
+          <li>Personalized workout plans</li>
+          <li>Monthly coaching calls</li>
+        </ul>
+        <button class="plan-button" onclick="handleCheckout('professional', 19.99)">
+          Choose Plan
+        </button>
+      </div>
+
+      <!-- Tier 3 Plan -->
+      <div class="plan-card">
+        <div class="plan-name">Elite</div>
+        <div class="plan-price">$49.99<span>/month</span></div>
+        <div class="plan-billing">Billed monthly</div>
+        <p class="plan-description">Ultimate coaching experience with 1-on-1 support</p>
+        <ul class="plan-features">
+          <li>Unlimited training sessions</li>
+          <li>24/7 dedicated support</li>
+          <li>AI-powered insights</li>
+          <li>Weekly coaching calls</li>
+          <li>Custom meal plans</li>
+        </ul>
+        <button class="plan-button" onclick="handleCheckout('elite', 49.99)">
+          Upgrade Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stripe.js Library (MUST load before your script) -->
+  <script src="https://js.stripe.com/v3/"></script>
+
+  <script>
+    // ============================================
+    // STRIPE CHECKOUT IMPLEMENTATION
+    // ============================================
+
+    // Initialize Stripe with your publishable key
+    const stripe = Stripe('pk_test_YOUR_PUBLISHABLE_KEY_HERE');
+
+    function showStatus(message, type = 'success') {
+      const statusEl = document.getElementById('status-message');
+      statusEl.textContent = message;
+      statusEl.className = `status-message ${type}`;
+      
+      if (type === 'success') {
+        setTimeout(() => {
+          statusEl.style.display = 'none';
+        }, 3000);
+      }
+    }
+
+    async function handleCheckout(planName, amount) {
+      const button = event.target;
+      
+      try {
+        // Disable button and show loading state
+        button.disabled = true;
+        button.innerHTML = '<span class="loading"></span>Processing...';
+
+        console.log('🔄 Creating checkout session...');
+        console.log(`Plan: ${planName}`);
+        console.log(`Amount: $${amount}`);
+
+        // Call your backend to create a Stripe Checkout session
+        const response = await fetch('/api/create-checkout-session', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            planName: planName,
+            amount: Math.round(amount * 100), // Convert to cents
+            billingCycle: 'monthly',
+          }),
+        });
+
+        // Handle network/server errors
+        if (!response.ok) {
+          const errorData = await response.json().catch(() => ({}));
+          throw new Error(errorData.error || `Server error: ${response.status}`);
+        }
+
+        const session = await response.json();
+
+        if (!session.id) {
+          throw new Error('No checkout session created');
+        }
+
+        console.log('✅ Checkout session created:', session.id);
+        console.log('🔀 Redirecting to Stripe Checkout...');
+
+        // Redirect to Stripe Checkout
+        const { error } = await stripe.redirectToCheckout({
+          sessionId: session.id,
+        });
+
+        // If redirect fails, show error
+        if (error) {
+          console.error('❌ Stripe Error:', error);
+          showStatus(`Error: ${error.message}`, 'error');
+          button.disabled = false;
+          button.textContent = 'Try Again';
+        }
+      } catch (error) {
+        console.error('❌ Checkout Error:', error.message);
+        showStatus(`Error: ${error.message}`, 'error');
+        button.disabled = false;
+        button.textContent = 'Get Started';
+      }
+    }
+
+    // Log when page loads
+    console.log('✅ Payment page loaded - Stripe.js initialized');
+  </script>
+</body>
+</html>
